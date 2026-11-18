@@ -17,26 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: bun install --frozen-lockfile
-      - run: bun run test
-      - run: bun run build
-        env:
-          GITHUB_PAGES: "true"
-      - name: Check static pages
+      - run: node --test test/*.test.js
+      - name: Collect site files
         run: |
-          test -f dist/client/index.html
-          test -f dist/client/results/index.html
-          test -f dist/client/sw.js
-          touch dist/client/.nojekyll
+          mkdir _site
+          cp -r index.html app.js qr-text.js styles.css sw.js vendor \
+            manifest.webmanifest favicon.png apple-touch-icon.png icon-512.png robots.txt _site/
+          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: _site
 
   deploy:
     needs: build

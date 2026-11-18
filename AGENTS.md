@@ -1,20 +1,9 @@
-<!-- LOVABLE:BEGIN -->
-
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-
-<!-- LOVABLE:END -->
-
-- Scanner and results use separate TanStack routes and a shared GlyphShell so both pages register offline support.
-- Start camera access on scanner mount and invalidate pending requests when stopped or unmounted so navigation never leaves a camera stream running.
-- Transfer decoded QR text through router history state by default; results accept optional validated URL content with precedence over history state, and only an explicit user action publishes edited text into the URL, keeping scans private by default.
+- Glyph is a static site with no build step: `index.html`, `app.js`, `qr-text.js`, `styles.css` and `sw.js` are served exactly as committed. Do not reintroduce a bundler, framework or package install.
+- Libraries are vendored in `vendor/` as pinned single-file builds (jsqr@1.4.0, qrcode@1.4.4) so the first offline launch works; never load app code from a CDN.
+- Use relative URLs only (`./app.js`, `./sw.js`, manifest `./`) so the same files work at `/` and under the GitHub Pages project path `/glyph-qr/`.
+- Scanner and results are two views of one page. `?view=results` or `?content=` opens results; anything else opens the scanner.
+- Start the camera when the scanner view shows, and bump the camera request counter on stop, on leaving the view and on page hide, so navigation never leaves a camera stream running.
+- Pass decoded QR text through `history.state` by default. `?content=` takes precedence over history state, and only the explicit "Move text to URL" action puts text in the URL, so scans stay private by default.
+- When adding a file the page needs offline, add it to `SHELL` in `sw.js` (and bump `VERSION`) and to the copy step in `.github/workflows/pages.yml`.
+- Keep pure logic in `qr-text.js` and cover it in `test/*.test.js` (run with `node --test test/*.test.js`).
 - Write prompts into the prompt.md file. Just use whatever I typed in, with a blank line separating prompts. Clear the prompt.md file contents after every git commit
-
-- Scanner and results pages are prerendered to static HTML (vite.config pages + router trailingSlash "preserve", since the prerenderer requests /results/); keep them free of per-visitor server data.
-- GitHub Pages builds opt into a project base through GITHUB_PAGES; keep Vite, router, prerender paths, public asset links and service-worker scope aligned, and deploy only dist/client so root-hosted Lovable builds remain unchanged.

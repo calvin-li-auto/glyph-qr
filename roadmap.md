@@ -8,3 +8,4 @@
 - [x] Configure /glyph-qr/ addresses, installed-app files, and offline caching for GitHub Pages while retaining root hosting.
 - [x] Add GitHub Pages workflow and instructions; verify project-folder navigation in tests and the scan flow in the preview.
 - [ ] Confirm hosted GitHub Pages deployment (requires repository Settings → Pages → GitHub Actions and the first workflow run).
+- [x] Replace the React/TanStack/Vite build with a static single-page site (vendored jsQR + qrcode, hand-written service worker).
