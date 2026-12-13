@@ -1,11 +1,5 @@
 // ---------- text helpers ----------
 
-const URL_RE = /^(https?:\/\/|www\.)[^\s]+\.[^\s]+$/i;
-
-function isLink(text) {
-  return URL_RE.test(text.trim());
-}
-
 function normalizeLink(text) {
   const t = text.trim();
   return /^https?:\/\//i.test(t) ? t : `https://${t}`;
@@ -181,18 +175,17 @@ const env = {
 let qrToken = 0;
 
 function renderText(text) {
-  const link = isLink(text) ? toExternalHref(normalizeLink(text), env) : null;
+  // Any non-empty text is shown as a link; only the empty state is plain text.
   const a = $("result-link");
   const p = $("result-text");
-  a.hidden = !link;
-  p.hidden = !!link;
-  if (link) {
+  a.hidden = !text;
+  p.hidden = !!text;
+  if (text) {
+    const link = toExternalHref(normalizeLink(text), env);
     a.href = link.href;
     if (link.intent) a.removeAttribute("target");
     else a.target = "_blank";
     $("result-link-text").textContent = text;
-  } else if (text) {
-    p.textContent = text;
   } else {
     p.innerHTML = '<span class="muted">(empty)</span>';
   }
