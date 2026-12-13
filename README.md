@@ -9,22 +9,15 @@ It is a plain static site with no build step and no dependencies to install.
 Serve the repository folder with any static server, for example:
 
 ```sh
-python -m http.server 8000
-# or: npx serve .
+python -c "import http.server as h; h.SimpleHTTPRequestHandler.extensions_map['.js']='text/javascript'; h.test(h.SimpleHTTPRequestHandler, port=8000)"
 ```
 
-Then open http://localhost:8000. Camera access and offline installation require HTTPS or localhost.
+Then open http://localhost:8000. Opening `index.html` directly from disk does not work, because browsers block module scripts on `file://` pages. Camera access and offline installation require HTTPS or localhost.
 
-On Windows, `python -m http.server` may serve `.js` files as `text/plain` (it reads the registry's MIME map), and browsers then refuse to run the page's module script. If the page loads but nothing works, use `npx serve .` instead.
-
-## Test
-
-```sh
-node --test test/*.test.js
-```
+The command forces the `.js` content type because plain `python -m http.server` on Windows may serve `.js` as `text/plain`, and browsers then refuse to run the page's script.
 
 ## GitHub Pages
 
-In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. The included workflow runs the tests and publishes the site files on every push to `main`. It can also be started manually in **Actions**.
+In **Settings → Pages → Build and deployment**, set **Source** to **Deploy from a branch**, then choose `main` and `/ (root)`. Every push to `main` republishes the site as-is. `.nojekyll` tells Pages to skip Jekyll processing.
 
 The site address is https://calvin-li-auto.github.io/glyph-qr/. All paths are relative, so the same files also work at a domain root.

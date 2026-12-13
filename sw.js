@@ -1,13 +1,12 @@
 // Offline support: precache the app shell, prefer fresh files when online, fall back to the cache offline.
 // Bump VERSION when the SHELL list changes; ordinary file edits are picked up by the network-first fetch.
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL_CACHE = `glyph-shell-${VERSION}`;
 const FONT_CACHE = "glyph-fonts";
 const SHELL = [
   "./",
   "./index.html",
   "./app.js",
-  "./qr-text.js",
   "./styles.css",
   "./vendor/jsQR.js",
   "./vendor/qrcode.min.js",

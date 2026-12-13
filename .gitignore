@@ -1,6 +1,10 @@
-_site
 *.log
 .DS_Store
 .idea
 .vscode/*
 !.vscode/extensions.json
+
+# LLM / agent files (local only)
+/.claude/
+AGENTS.md
+CLAUDE.md

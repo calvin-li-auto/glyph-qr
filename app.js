@@ -1,4 +1,33 @@
-import { isLink, normalizeLink, resolveResultContent, toExternalHref } from "./qr-text.js";
+// ---------- text helpers ----------
+
+const URL_RE = /^(https?:\/\/|www\.)[^\s]+\.[^\s]+$/i;
+
+function isLink(text) {
+  return URL_RE.test(text.trim());
+}
+
+function normalizeLink(text) {
+  const t = text.trim();
+  return /^https?:\/\//i.test(t) ? t : `https://${t}`;
+}
+
+// Installed Android PWAs open plain links in an in-app view; an intent URL hands them to the real browser.
+function toExternalHref(url, env) {
+  const m = /^(https?):\/\/(.+)$/i.exec(url);
+  if (!env.android || !env.standalone || !m) return { href: url, intent: false };
+  const scheme = (m[1] ?? "https").toLowerCase();
+  return {
+    href:
+      `intent://${m[2]}#Intent;scheme=${scheme};action=android.intent.action.VIEW;` +
+      `category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(url)};end`,
+    intent: true,
+  };
+}
+
+// A ?content= link wins over privately scanned text (an explicit empty value included).
+function resolveResultContent(content, scannedText) {
+  return content ?? scannedText ?? "";
+}
 
 const $ = (id) => document.getElementById(id);
 const TITLES = {

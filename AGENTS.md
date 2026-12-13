@@ -1,9 +1,0 @@
-- Glyph is a static site with no build step: `index.html`, `app.js`, `qr-text.js`, `styles.css` and `sw.js` are served exactly as committed. Do not reintroduce a bundler, framework or package install.
-- Libraries are vendored in `vendor/` as pinned single-file builds (jsqr@1.4.0, qrcode@1.4.4) so the first offline launch works; never load app code from a CDN.
-- Use relative URLs only (`./app.js`, `./sw.js`, manifest `./`) so the same files work at `/` and under the GitHub Pages project path `/glyph-qr/`.
-- Scanner and results are two views of one page. `?view=results` or `?content=` opens results; anything else opens the scanner.
-- Start the camera when the scanner view shows, and bump the camera request counter on stop, on leaving the view and on page hide, so navigation never leaves a camera stream running.
-- Pass decoded QR text through `history.state` by default. `?content=` takes precedence over history state, and only the explicit "Move text to URL" action puts text in the URL, so scans stay private by default.
-- When adding a file the page needs offline, add it to `SHELL` in `sw.js` (and bump `VERSION`) and to the copy step in `.github/workflows/pages.yml`.
-- Keep pure logic in `qr-text.js` and cover it in `test/*.test.js` (run with `node --test test/*.test.js`).
-- Write prompts into the prompt.md file. Just use whatever I typed in, with a blank line separating prompts. Clear the prompt.md file contents after every git commit
