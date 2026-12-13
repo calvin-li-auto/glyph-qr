@@ -4,6 +4,18 @@ An offline QR scanner and maker. Scan with the camera or a saved photo, read and
 
 It is a plain static site with no build step and no dependencies to install.
 
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | The page: markup for the scanner and results views |
+| `app.js` | Scanner, results view and service worker registration |
+| `styles.css` | Styles |
+| `sw.js` | Service worker: caches the app so it loads and works offline |
+| `manifest.webmanifest` | Makes Glyph installable as an app (Add to Home Screen / Install): app name, icon, colours, and opening without the browser's address bar |
+| `icon.png` | App icon, used for the browser tab, home screen, install and header logo |
+| `vendor/` | Pinned third-party libraries: `jsQR.js` reads QR codes, `qrcode.min.js` makes them |
+
 ## Run locally
 
 Serve the repository folder with any static server, for example:
